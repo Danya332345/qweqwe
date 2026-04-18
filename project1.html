@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проект 1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+   
+        .tree-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .tree-node {
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tree-node:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .content-section {
+            display: none;
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        h2 { color: var(--primary); border-bottom: 2px solid #e2e8f0; padding-bottom: 0.5rem; }
+        
+        .term-box {
+            background: #f1f5f9;
+            padding: 1rem;
+            border-left: 4px solid var(--primary);
+            margin: 1rem 0;
+        }
+
+         .subtitle {
+    color: var(--secondary);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+        }   
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .tree-nav { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Профессиональная коммуникация в ИТ</h1>
+    <p>Язык как средство социальной и межкультурной коммуникации</p>
+</header>
+
+<div class="container">
+    <div id="main-nav">
+    <h3 style="text-align: center;">Язык как инструмент профессиональной интеграции в ИТ</h3>
+    
+    <p style="text-align: center; color: var(--secondary); margin-bottom: 2rem;">
+        ​В условиях цифровизации язык перестает быть просто средством передачи бытовой информации. Для специалиста по информационным системам и программированию он становится технологическим инструментом. Эффективность разработки ПО напрямую зависит от того, насколько точно поставлена задача и насколько однозначно интерпретированы термины всеми участниками процесса: от системного аналитика до QA-инженера.
+    </p>
+    
+    <div class="tree-nav">
+        <div class="tree-node" onclick="showSection('lexics-menu')">1. Язык специальности и лексика</div>
+        <div class="tree-node" onclick="showSection('terms-menu')">2. Терминология и словари</div>
+        <div class="tree-node" onclick="showSection('culture-menu')">3. Культура речи и аспекты</div>
+        <div class="tree-node" onclick="showSection('etiquette-menu')">4. Речевой этикет и формулы в цифровой среде</div>
+        <div class="tree-node" onclick="showSection('intercultural-menu')">5. Межкультурная коммуникация</div>
+    </div>
+</div>
+
+
+
+<div id="lexics-menu" class="content-section">
+    <span class="back-btn" onclick="showHome()">← Назад к главному меню</span>
+    <h2>1. Язык специальности и лексика</h2>
+    <p class="subtitle">Язык специальности (LSP — Language for Specific Purposes) в ИТ — это сложная система, объединяющая естественный язык и формализованные структуры.</p>
+    <div class="tree-nav">
+        <div class="tree-node" onclick="showSection('lexics-pro')">Профессиональная лексика программистов</div>
+        <div class="tree-node" onclick="showSection('slang')">Профессионализмы и жаргонизмы</div>
+        <div class="tree-node" onclick="showSection('lang-unit')">Язык программирования как лингвистическая единица</div>
+    </div>
+</div>
+
+<div id="lexics-pro" class="content-section">
+    <span class="back-btn" onclick="showSection('lexics-menu')">← Назад к выбору лексики</span>
+    <h2>Профессиональная лексика программистов</h2>
+    <div class="term-box">
+    <b>Профессиональная лексика программистов</b> уникальна тем, что она крайне динамична. Новые технологии появляются каждые 2–3 года, принося с собой новые лексемы.
+    </div>
+</div>
+
+<div id="slang" class="content-section">
+    <span class="back-btn" onclick="showSection('lexics-menu')">← Назад к выбору лексики</span>
+    <h2>Профессионализмы и жаргонизмы</h2>
+    <div class="term-box">
+    В отличие от терминов, они бытуют в устной речи и служат для экономии времени (закон «экономии речевых усилий»).
+<b>​Пример:</b> Вместо долгой фразы «переполнить буфер обмена данными» программист скажет «дропнуть базу» или «поймать оверфлоу».
+    </div>
+</div>
+
+<div id="lang-unit" class="content-section">
+    <span class="back-btn" onclick="showSection('lexics-menu')">← Назад к выбору лексики</span>
+    <h2>Язык программирования как лингвистическая единица</h2>
+    <div class="term-box">
+    Профессиональная коммуникация в ИТ часто включает в себя вкрапления кода прямо в текст сообщения (так называемый «код-свитчинг»).
+    </div>
+</div>
+
+
+
+<div id="terms-menu" class="content-section">
+    <span class="back-btn" onclick="showHome()">← Назад к главному меню</span>
+    <h2>2. Терминология и словари</h2>
+    <p class="subtitle">Терминология — это ядро профессионального языка. В программировании она обладает свойством интернациональности. Большинство терминов заимствовано из английского языка, но они прошли процесс адаптации (транслитерация или калькирование)</p>
+    <div class="tree-nav">
+        <div class="tree-node" onclick="showSection('terms-class-menu')">Классификация терминов</div>
+        <div class="tree-node" onclick="showSection('industry-dicts')">Отраслевые словари</div>
+    </div>
+</div>
+
+<div id="terms-class-menu" class="content-section">
+    <span class="back-btn" onclick="showSection('terms-menu')">← Назад</span>
+    <h2>Классификация терминов</h2>
+    <div class="tree-nav">
+        <div class="tree-node" onclick="alert('Общенаучные: система, структура, функция, модуль, алгоритм.')">
+    Общенаучные
+</div>
+        <div class="tree-node" onclick="alert('Общетехнические: напряжение, интерфейс, архитектура.')">
+    Общетехнические
+</div>
+
+        <div class="tree-node" onclick="alert('Узкоспециализированные: дескриптор, стек, инстанс, полиморфизм.')">
+    Узкоспециализированные
+</div>
+
+    </div>
+</div>
+
+<div id="industry-dicts" class="content-section">
+    <span class="back-btn" onclick="showSection('terms-menu')">← Назад</span>
+    <h2>Отраслевые словари</h2>
+    <div class="term-box">
+    Для ИТ-специалиста критически важны <b>стандарты</b>. Существуют международные словари (например, IEEE Standard Computer Dictionary), которые четко фиксируют, что считается «ошибкой» (error), «дефектом» (defect) или «сбоем» (failure). Использование слов вне этих определений в официальной документации может привести к юридическим спорам.
+    </div>
+</div>
+
+
+
+
+    <div id="culture-menu" class="content-section">
+    <span class="back-btn" onclick="showHome()">← Назад к главному меню</span>
+    <h2>3. Культура речи и её аспекты</h2>
+    <p class="subtitle">Культура речи специалиста по ИС — это не только отсутствие ошибок, но и умение адаптировать «код» под человеческое восприятие.</p>
+    <div class="tree-nav">
+        <div class="tree-node" onclick="showSection('norm-aspect')">Нормативный аспект</div>
+<div class="tree-node" onclick="showSection('comm-aspect')">Коммуникативный аспект</div>
+<div class="tree-node" onclick="showSection('ethic-aspect')">Этический аспект</div>
+    </div>
+</div>
+
+<div id="norm-aspect" class="content-section">
+    <span class="back-btn" onclick="showSection('culture-menu')">← Назад</span>
+    <h2>Нормативный аспект</h2>
+    <div class="term-box">
+    В официальных отчетах <b>недопустимо</b> использование сленга (не «прога», а «программное обеспечение»). Важно соблюдение правил сочетаемости слов (не «выполнить код», а «исполнить» или «запустить»).
+    </div>
+</div>
+
+<div id="comm-aspect" class="content-section">
+    <span class="back-btn" onclick="showSection('culture-menu')">← Назад</span>
+    <h2>Коммуникативный аспект</h2>
+    <div class="term-box">
+    Это владение разными регистрами речи. Программист должен уметь переключаться между:
+<br>High-level talk (общение с менеджментом о бизнес-целях)
+<br>и
+<br>​Low-level talk (обсуждение реализации алгоритмов с коллегами).
+    </div>
+</div>
+
+<div id="ethic-aspect" class="content-section">
+    <span class="back-btn" onclick="showSection('culture-menu')">← Назад</span>
+    <h2>Этический аспект</h2>
+    <div class="term-box">
+        Включает в себя культуру критики. <b>Например</b>, при Code Review (проверке чужого кода) этично говорить не «ты написал плохой код», а «этот участок кода можно оптимизировать следующим образом».
+    </div>
+</div>
+
+
+    <div id="etiquette-menu" class="content-section">
+    <span class="back-btn" onclick="showHome()">← Назад к главному меню</span>
+    <h2>4. Речевой этикет и формулы в цифровой среде</h2>
+    <p class="subtitle">​В ИТ-коммуникации речевой этикет часто переходит в плоскость нетикета (сетевого этикета).</p>
+    <div class="tree-nav">
+        <div class="tree-node" onclick="showSection('etiquette-formulas')">Речевые формулы начала и конца</div>
+        <div class="tree-node" onclick="showSection('etiquette-opensource')">Этикет в Open Source</div>
+    </div>
+</div>
+
+<div id="etiquette-formulas" class="content-section">
+    <span class="back-btn" onclick="showSection('etiquette-menu')">← Назад</span>
+    <h2>Речевые формулы начала и конца</h2>
+    <div class="term-box">
+    В силу глобализации общение часто начинается с нейтрального «Привет / Hi» (даже в деловой переписке), но требует четкой структуры.
+<br>​Формулы постановки задач (Imperative mood): вместо расплывчатого «сделай что-нибудь» используются жесткие конструкции («Реализовать метод...», «Исправить баг...», «Протестировать модуль...»).
+    </div>  
+</div>
+
+<div id="etiquette-opensource" class="content-section">
+    <span class="back-btn" onclick="showSection('etiquette-menu')">← Назад</span>
+    <h2>Этикет в Open Source</h2>
+    <div class="term-box">
+    Участие в международных проектах (на GitHub и др.) требует использования специфических вежливых конструкций при запросе изменений (Pull Requests), <b>например</b>: «Would you mind checking this...» или «I suggest refactoring...».
+</div>
+</div>
+
+
+    
+        <div id="intercultural-menu" class="content-section">
+    <span class="back-btn" onclick="showHome()">← Назад к главному меню</span>
+    <h2>5. Межкультурная коммуникация</h2>
+    <p class="subtitle">Сфера информационных систем — это пространство, где границы стираются. Концепт «Global English»: большинство программистов используют упрощенный английский (Technical English). Проблемы возникают, когда носители разных культур вкладывают разные смыслы в одни и те же фразы (например, «I'll do it later» для представителя западной культуры — это конкретный срок, а для восточной — вежливый отказ).</p>
+    <div class="tree-nav">
+        <div class="tree-node" onclick="showSection('inter-docs')">Документирование</div>
+        <div class="tree-node" onclick="showSection('inter-social')">Социальный аспект</div>
+    </div>
+</div>
+
+<div id="inter-docs" class="content-section">
+    <span class="back-btn" onclick="showSection('intercultural-menu')">← Назад</span>
+    <h2>Документирование</h2>
+    <div class="term-box">
+    Код пишется на <b>английском</b>, комментарии к нему — <b>тоже</b>. Это база межкультурного взаимодействия. Если программист из России пишет комментарии на транслите, программист из Индии его не поймет.
+</div>
+</div>
+
+<div id="inter-social" class="content-section">
+    <span class="back-btn" onclick="showSection('intercultural-menu')">← Назад</span>
+    <h2>Социальный аспект</h2>
+    <div class="term-box">
+    Программисты образуют глобальное «сообщество» со своими мемами, фольклором и ценностями, что создает своего рода надкультурный слой коммуникации.
+</div>
+</div>
+
+
+
+<script>
+    function showSection(id) {
+        document.getElementById('main-nav').style.display = 'none';
+ 
+        const sections = document.querySelectorAll('.content-section');
+        sections.forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function showHome() {
+        const sections = document.querySelectorAll('.content-section');
+        sections.forEach(s => s.classList.remove('active'));
+        document.getElementById('main-nav').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
